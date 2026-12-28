@@ -42,7 +42,7 @@ export const COUPLE_DATA = {
   groom: "Dr. Nikunj",
   displayNames: "Avani & Dr. Nikunj",
   monogram: "A & N",
-  shloka: "॥ Shree Ganeshay Namah ॥",
+  shloka: "॥ Shree Swaminarayan Namah ॥",
   inviteLine:
     "With immense joy, we invite you to the Wedding Celebration of our beloved Daughter",
   weddingDateDisplay: "26th January 2027",
