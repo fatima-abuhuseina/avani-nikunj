@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Philosopher", "Marcellus", sans-serif;
+  --font-serif: "Philosopher", "Marcellus", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Alex Brush", "Great Vibes", "Allura", cursive;
+  --bg-canvas: #FAF5ED;
+  --text-dark: #2C241E;
+  --accent-gold: #C59A4E;
+  --accent-deep-gold: #7D531F;
+}
+
+.font-philosopher {
+  font-family: "Philosopher", "Marcellus", sans-serif;
+}
+
+.font-marcellus {
+  font-family: "Marcellus", "Cinzel", sans-serif;
+}
+
+.font-cinzel-dec {
+  font-family: "Cinzel Decorative", "Cinzel", sans-serif;
+}
+
+.font-script {
+  font-family: "Alex Brush", "Great Vibes", "Allura", cursive;
+}
+
+.font-alex {
+  font-family: "Alex Brush", "Great Vibes", cursive;
+}
+
+.font-vibes {
+  font-family: "Great Vibes", "Alex Brush", cursive;
+}
+
+/* Mapped to graceful calligraphic Philosopher (never Times New Roman) */
+.font-cormorant {
+  font-family: "EB Garamond", "Montserrat", sans-serif;
+}
+
+.font-serif {
+  font-family: "EB Garamond", "Cinzel", sans-serif;
+}
+
+.font-cinzel {
+  font-family: "Cinzel", "Montserrat", sans-serif;
+}
+
+.font-sans {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Deep Antique Gold Foil Text */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #5A310C 0%, #854E18 24%, #B2762A 48%, #804813 72%, #482305 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  filter: drop-shadow(0 1px 1px rgba(60, 28, 8, 0.22));
+}
+
+/* Delicate petal fall animation */
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(110vh) translateX(45px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-item {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #E8DCC8;
+  color: #1F1914;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF5ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #DFCBB0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C59A4E;
+}
