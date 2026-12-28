@@ -25,8 +25,8 @@ export default function WeddingCardPage() {
       {/* 1. Sealed Velvet Envelope Intro Screen with Custom A & N Wax Seal */}
       <EnvelopeIntro onOpen={handleEnvelopeOpen} />
 
-      {/* 2. Background Instrumental Wedding Music Player */}
-      <MusicPlayer src="/audio/instrumental_song.mp3" startTime={37} />
+      {/* 2. Background Wedding Music Player (Vela Milan Ni) */}
+      <MusicPlayer src="/audio/vela_milan_ni.mp3" />
 
       {/* 3. Ambient Floating Floral Petals */}
       <FloralPetals />

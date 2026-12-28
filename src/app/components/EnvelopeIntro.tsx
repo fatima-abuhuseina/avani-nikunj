@@ -28,12 +28,9 @@ export default function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
     if (typeof window !== "undefined") {
       try {
         if (!window.__weddingAudio) {
-          window.__weddingAudio = new Audio("/audio/instrumental_song.mp3");
+          window.__weddingAudio = new Audio("/audio/vela_milan_ni.mp3");
           window.__weddingAudio.loop = true;
           window.__weddingAudio.preload = "auto";
-        }
-        if (window.__weddingAudio.currentTime < 1) {
-          window.__weddingAudio.currentTime = 37;
         }
         window.__weddingAudio.play().catch(() => {});
       } catch {
