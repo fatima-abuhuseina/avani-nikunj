@@ -5,7 +5,10 @@ import Image from "next/image";
 import { WEDDING_FESTIVITIES } from "../weddingData";
 import EventCard from "./EventCard";
 
-export default function WeddingFestivities() {
+export default function WeddingFestivities({ guest = false }: { guest?: boolean }) {
+  const events = guest
+    ? WEDDING_FESTIVITIES.filter((event) => event.id === "barat-welcome" || event.id === "wedding-ceremony")
+    : WEDDING_FESTIVITIES;
   return (
     <section className="w-full my-6 flex flex-col items-center">
       {/* Section Header matching reference artwork */}
@@ -24,7 +27,7 @@ export default function WeddingFestivities() {
 
       {/* Celebrations Event Cards List */}
       <div className="w-full space-y-7 px-1 sm:px-2">
-        {WEDDING_FESTIVITIES.map((event, index) => (
+        {events.map((event, index) => (
           <EventCard key={event.id} event={event} index={index} />
         ))}
       </div>

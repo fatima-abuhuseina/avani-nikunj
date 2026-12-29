@@ -4,13 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import { MapPin, Navigation } from "lucide-react";
 import { COUPLE_DATA, VENUES_DATA } from "../weddingData";
 
-export default function WhereWeCelebrate() {
-  const [selectedVenueIndex, setSelectedVenueIndex] = useState(2); // Default to Wedding Ceremony (Anmol Farm)
+export default function WhereWeCelebrate({ guest = false }: { guest?: boolean }) {
+  const venues = guest ? VENUES_DATA.filter((venue) => venue.id === "anmol-farm") : VENUES_DATA;
+  const [selectedVenueIndex, setSelectedVenueIndex] = useState(guest ? 0 : 2); // Default to Wedding Ceremony (Anmol Farm)
   const [mapSizeKey, setMapSizeKey] = useState(0);
   const mapWrapperRef = useRef<HTMLDivElement>(null);
   const lastWidthRef = useRef<number>(0);
 
-  const currentVenue = VENUES_DATA[selectedVenueIndex];
+  const currentVenue = venues[selectedVenueIndex];
 
   // Force Google Maps iframe to refit cleanly when viewport resizes across breakpoints (e.g., mobile rotation or DevTools device switch)
   useEffect(() => {
@@ -52,8 +53,8 @@ export default function WhereWeCelebrate() {
       </h2>
 
       {/* Venue Switcher Tabs — Single Balanced Row down to 320px */}
-      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full max-w-lg my-4 min-w-0">
-        {VENUES_DATA.map((venue, idx) => (
+      <div className={`grid ${guest ? "grid-cols-1" : "grid-cols-3"} gap-1.5 sm:gap-2 w-full max-w-lg my-4 min-w-0`}>
+        {venues.map((venue, idx) => (
           <button
             key={venue.id}
             type="button"

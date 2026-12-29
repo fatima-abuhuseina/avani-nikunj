@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { COUPLE_DATA } from "../weddingData";
 
-export default function HeroInvitation() {
+export default function HeroInvitation({ guest = false }: { guest?: boolean }) {
   return (
     <div className="relative w-full max-w-[560px] aspect-[9/16] flex flex-col justify-between items-center text-center select-none bg-[#FAF4EC] overflow-hidden shadow-2xl">
       {/* Uncropped 9:16 Royal Palace Garden Background */}
@@ -68,7 +68,7 @@ export default function HeroInvitation() {
         {/* Celebration Dates Pill */}
         <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 px-4 py-1 border-y border-[#B78D5B]/55">
           <span className="font-cinzel text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#7A4515]">
-            {COUPLE_DATA.celebrationDates} · Ahmedabad
+            {guest ? COUPLE_DATA.weddingDateDisplay : COUPLE_DATA.celebrationDates} · Ahmedabad
           </span>
         </div>
       </div>
